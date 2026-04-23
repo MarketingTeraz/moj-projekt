@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarketingTeraz — Marketing, który działa teraz</title>
+  <meta name="description" content="Agencja marketingowa MarketingTeraz. Pomagamy firmom rosnąć dzięki skutecznym strategiom marketingowym, które przynoszą realne efekty." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a class="logo" href="#" aria-label="MarketingTeraz">
+          <img src="assets/images/logo.svg" alt="MarketingTeraz" />
+        </a>
+        <button class="nav-toggle" aria-label="Otwórz menu"><span></span><span></span><span></span></button>
+        <ul class="nav-links">
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#o-nas">O nas</a></li>
+          <li><a href="#uslugi">Usługi</a></li>
+          <li><a href="#case-studies">Case studies</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a href="#kontakt" class="btn btn-primary btn-arrow">Bezpłatna konsultacja</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Agencja marketingowa</span>
+          <h1>Marketing,<br/>który działa <span class="accent">teraz.</span></h1>
+          <p class="lead">Pomagamy firmom rosnąć dzięki skutecznym strategiom marketingowym, które przyniosą realne efekty.</p>
+          <div class="hero-ctas">
+            <a href="#kontakt" class="btn btn-primary btn-arrow">Bezpłatna konsultacja</a>
+            <a href="#case-studies" class="btn btn-ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
+              Zobacz, jak działamy
+            </a>
+          </div>
+
+          <div class="hero-features">
+            <div class="feature">
+              <div class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <h4>Skuteczne strategie</h4>
+                <p>Plany dopasowane do Twojego biznesu</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </div>
+              <div>
+                <h4>Wymierne efekty</h4>
+                <p>Skupiamy się na wynikach, które mają znaczenie</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14 20c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>
+              </div>
+              <div>
+                <h4>Zespół ekspertów</h4>
+                <p>Doświadczenie, kreatywność i zaangażowanie</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-blob small"></div>
+          <div class="hero-dots"></div>
+          <div class="hero-photo" aria-hidden="true">
+            <div class="hero-blob"></div>
+            <!-- Placeholder ilustracja (zastąp fotografią w /assets/images/hero.jpg) -->
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:2;">
+              <defs>
+                <radialGradient id="pg" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#fff"/>
+                  <stop offset="100%" stop-color="#DCEBFB"/>
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="200" r="180" fill="url(#pg)"/>
+              <!-- sylwetka -->
+              <circle cx="200" cy="160" r="56" fill="#F4CDB0"/>
+              <path d="M120 320 C120 260 160 230 200 230 C240 230 280 260 280 320 Z" fill="#1E8BE8"/>
+              <path d="M170 115 C170 100 230 100 230 115 C238 128 234 168 228 176 C224 144 200 140 200 140 C200 140 176 144 172 176 C166 168 162 128 170 115 Z" fill="#3C2A22"/>
+              <rect x="150" y="300" width="100" height="60" rx="6" fill="#2B2B34"/>
+              <rect x="158" y="306" width="84" height="48" rx="3" fill="#C8D4E2"/>
+            </svg>
+          </div>
+
+          <div class="hero-chat" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 52 C10 40 20 28 32 28 C44 28 54 34 54 42 C54 50 44 56 32 56 C28 56 24 55 20 54 L10 58 Z" fill="#fff"/>
+            </svg>
+          </div>
+
+          <div class="hero-badge top-left">
+            <div class="badge-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17l6-6 4 4 8-8"/></svg>
+            </div>
+            <div>
+              <div class="label">Wzrost ruchu</div>
+              <div class="value">+240%</div>
+            </div>
+          </div>
+
+          <div class="hero-badge bottom-right">
+            <div class="badge-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2 L15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9 Z"/></svg>
+            </div>
+            <div>
+              <div class="label">Leady</div>
+              <div class="value">+180%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USŁUGI — karty (5) -->
+  <section class="services" id="uslugi">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nasze usługi</span>
+        <h2>Kompleksowy marketing dla Twojej firmy</h2>
+        <p>Od strategii po realizację — wszystko, czego potrzebujesz w jednym miejscu.</p>
+      </div>
+
+      <div class="cards">
+        <div class="service-card">
+          <div class="ic">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4 L18 4 L20 6 L20 13 L11 22 L2 13 Z"/><circle cx="14" cy="9" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <h3>Strategia marketingowa</h3>
+          <p>Tworzymy strategie, które przekładają się na realne wyniki.</p>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+          </div>
+          <h3>SEO / Pozycjonowanie</h3>
+          <p>Zwiększamy widoczność Twojej strony w Google.</p>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5 h16 a2 2 0 0 1 2 2 v8 a2 2 0 0 1 -2 2 h-8 l-5 4 v-4 h-3 a2 2 0 0 1 -2 -2 v-8 a2 2 0 0 1 2 -2 z"/></svg>
+          </div>
+          <h3>Social Media</h3>
+          <p>Budujemy zaangażowanie i społeczności wokół marek.</p>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21 L21 3"/><path d="M14 3 h7 v7"/><path d="M14 13 l7 8"/></svg>
+          </div>
+          <h3>Kampanie reklamowe</h3>
+          <p>Skuteczne kampanie, które przynoszą klientów.</p>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 a9 9 0 1 0 9 9"/><path d="M12 3 v9 h9"/></svg>
+          </div>
+          <h3>Analityka i raportowanie</h3>
+          <p>Mierzymy, analizujemy i optymalizujemy działania.</p>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMPLEKSOWY MARKETING — karty z listami -->
+  <section class="services-detailed" id="o-nas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nasze usługi</span>
+        <h2>Kompleksowy marketing, który dowozi <span class="underline-green">wyniki</span></h2>
+        <p>Od strategii po skalowanie – wszystko w jednym miejscu.</p>
+      </div>
+
+      <div class="cards">
+        <div class="service-card">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E8BE8" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#1E8BE8"/><path d="M12 3 v3 M12 18 v3 M3 12 h3 M18 12 h3" /></svg>
+          </div>
+          <h3>Strategia i lejek sprzedażowy</h3>
+          <p>Układamy plan, który zamienia ruch w klientów.</p>
+          <ul class="check-list">
+            <li>Strategia dopasowana do celów</li>
+            <li>Lejki sprzedażowe</li>
+            <li>Plan komunikacji</li>
+          </ul>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E8BE8" stroke-width="2"><path d="M4 10 L14 4 L14 20 L4 14 Z"/><path d="M14 8 h4 a2 2 0 0 1 0 8 h-4"/></svg>
+          </div>
+          <h3>Kampanie reklamowe (Meta / Google)</h3>
+          <p>Skalujemy sprzedaż dzięki skutecznym kampaniom.</p>
+          <ul class="check-list">
+            <li>Meta Ads, Google Ads</li>
+            <li>Remarketing i retargeting</li>
+            <li>Optymalizacja i skalowanie</li>
+          </ul>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E8BE8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+          </div>
+          <h3>SEO i widoczność</h3>
+          <p>Pozyskujemy klientów, którzy już szukają Twojej usługi.</p>
+          <ul class="check-list">
+            <li>Audyt SEO</li>
+            <li>Optymalizacja strony</li>
+            <li>Content, który sprzedaje</li>
+          </ul>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E8BE8" stroke-width="2"><path d="M7 10 v7 a2 2 0 0 1 -2 2 H4 v-9 z"/><path d="M7 10 L12 3 C14 3 15 5 14 7 L13 10 H20 a2 2 0 0 1 2 2 L20 19 a2 2 0 0 1 -2 2 H7"/></svg>
+          </div>
+          <h3>Social Media</h3>
+          <p>Budujemy markę i zaufanie do Twojej firmy.</p>
+          <ul class="check-list">
+            <li>Strategia social media</li>
+            <li>Tworzenie treści</li>
+            <li>Prowadzenie i community</li>
+          </ul>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="ic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E8BE8" stroke-width="2"><path d="M4 20 V10"/><path d="M10 20 V4"/><path d="M16 20 V13"/><path d="M22 20 V7"/><path d="M3 6 L10 12 L16 9 L22 3"/></svg>
+          </div>
+          <h3>Analityka i optymalizacja</h3>
+          <p>Mierzymy, analizujemy i zwiększamy wyniki.</p>
+          <ul class="check-list">
+            <li>Analityka i raportowanie</li>
+            <li>Testy A/B i optymalizacja</li>
+            <li>Stały wzrost efektywności</li>
+          </ul>
+          <a href="#" class="more">Dowiedz się więcej →</a>
+        </div>
+      </div>
+
+      <div class="values-bar">
+        <div class="value">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          </div>
+          <div>
+            <h4>Realne wyniki, nie obietnice</h4>
+            <p>Stawiamy na konkretne rezultaty, które mają wpływ na Twój biznes.</p>
+          </div>
+        </div>
+        <div class="value">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5 h16 a2 2 0 0 1 2 2 v8 a2 2 0 0 1 -2 2 h-8 l-5 4 v-4 h-3 a2 2 0 0 1 -2 -2 v-8 a2 2 0 0 1 2 -2 z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="13" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="11" r="1" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <h4>Stały kontakt i transparentność</h4>
+            <p>Wiesz, co robimy, jakie są efekty i na czym stoimy – zawsze.</p>
+          </div>
+        </div>
+        <div class="value">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 C5 12 12 5 19 5 C19 12 12 19 5 19 Z"/><path d="M9 15 C7 17 5 19 5 19 C5 19 7 17 9 15"/><circle cx="14" cy="10" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <h4>Skalowanie, nie testy w nieskończoność</h4>
+            <p>Działamy szybko, testujemy mądrze i skalujemy to, co działa.</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#case-studies" class="inline-link">Zobacz, jak to wygląda w praktyce →</a>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="case-studies" id="case-studies">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Case studies</span>
+        <h2>Zobacz, jakie wyniki osiągamy<br/><span class="script">dla naszych klientów</span></h2>
+        <p>Realne liczby. Realne biznesy. Realne efekty.</p>
+      </div>
+
+      <div class="case-cards">
+        <!-- CASE 1 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8 V6 a4 4 0 0 1 8 0 v2"/><path d="M4 8 h12 l1 12 H3 Z"/></svg>
+            </div>
+            <span class="case-tag">E-commerce</span>
+          </div>
+          <h3>Sklep z akcesoriami premium</h3>
+          <p>Kompleksowe działania reklamowe w Meta Ads i Google Ads oraz optymalizacja sklepu.</p>
+
+          <div class="case-stats">
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+              <div class="v">+320%</div>
+              <div class="l">wzrost przychodu</div>
+            </div>
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4 h3 l2 12 h12"/></svg></div>
+              <div class="v green">-28%</div>
+              <div class="l">niższy CPA</div>
+            </div>
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20 c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="10" r="2.5"/></svg></div>
+              <div class="v">2,5x</div>
+              <div class="l">więcej transakcji</div>
+            </div>
+          </div>
+
+          <div class="case-chart">
+            <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+              <polyline fill="none" stroke="#C6D3E4" stroke-width="2" points="0,70 30,66 60,64 90,58 120,60 150,54 180,48 210,46 240,42 270,40 300,38"/>
+              <polyline fill="none" stroke="#1E8BE8" stroke-width="3" points="0,75 30,62 60,55 90,45 120,48 150,35 180,30 210,22 240,18 270,14 300,10"/>
+              <g fill="#1E8BE8">
+                <circle cx="0" cy="75" r="3"/><circle cx="30" cy="62" r="3"/><circle cx="60" cy="55" r="3"/><circle cx="90" cy="45" r="3"/><circle cx="120" cy="48" r="3"/><circle cx="150" cy="35" r="3"/><circle cx="180" cy="30" r="3"/><circle cx="210" cy="22" r="3"/><circle cx="240" cy="18" r="3"/><circle cx="270" cy="14" r="3"/><circle cx="300" cy="10" r="3"/>
+              </g>
+            </svg>
+            <div class="chart-legend">
+              <div><span class="dot" style="background:#1E8BE8"></span>Przychód</div>
+              <div><span class="dot" style="background:#C6D3E4"></span>Przed współpracą</div>
+            </div>
+          </div>
+
+          <a href="case-study.html" class="view-more">Zobacz szczegóły →</a>
+        </article>
+
+        <!-- CASE 2 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5 C4 9 9 18 13 20 L17 18 L15 15 L13 15.5 C11.5 14 10 12 9 10.5 L9.5 8 L6.5 6 Z"/></svg>
+            </div>
+            <span class="case-tag">Usługi</span>
+          </div>
+          <h3>Firma usługowa (B2B)</h3>
+          <p>Strategia leadowa w Google Ads, nowa strona i automatyzacja procesu sprzedaży.</p>
+
+          <div class="case-stats">
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22 c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
+              <div class="v">+180%</div>
+              <div class="l">więcej zapytań</div>
+            </div>
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><path d="M3 5 h18 L14 13 V20 L10 18 V13 Z"/></svg></div>
+              <div class="v green">-42%</div>
+              <div class="l">niższy koszt leada</div>
+            </div>
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+              <div class="v">65%</div>
+              <div class="l">wzrost konwersji</div>
+            </div>
+          </div>
+
+          <div class="case-chart">
+            <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+              <polyline fill="none" stroke="#C6D3E4" stroke-width="2" points="0,72 30,68 60,64 90,62 120,58 150,55 180,52 210,48 240,44 270,42 300,40"/>
+              <polyline fill="none" stroke="#1E8BE8" stroke-width="3" points="0,76 30,70 60,58 90,50 120,42 150,36 180,30 210,26 240,20 270,16 300,12"/>
+              <g fill="#1E8BE8">
+                <circle cx="0" cy="76" r="3"/><circle cx="30" cy="70" r="3"/><circle cx="60" cy="58" r="3"/><circle cx="90" cy="50" r="3"/><circle cx="120" cy="42" r="3"/><circle cx="150" cy="36" r="3"/><circle cx="180" cy="30" r="3"/><circle cx="210" cy="26" r="3"/><circle cx="240" cy="20" r="3"/><circle cx="270" cy="16" r="3"/><circle cx="300" cy="12" r="3"/>
+              </g>
+            </svg>
+            <div class="chart-legend">
+              <div><span class="dot" style="background:#1E8BE8"></span>Liczba zapytań</div>
+              <div><span class="dot" style="background:#C6D3E4"></span>Przed współpracą</div>
+            </div>
+          </div>
+
+          <a href="case-study.html" class="view-more">Zobacz szczegóły →</a>
+        </article>
+
+        <!-- CASE 3 -->
+        <article class="case-card">
+          <div class="case-card-top">
+            <div class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M7 8h3 M7 12h3 M7 16h3 M14 8h3 M14 12h3 M14 16h3"/></svg>
+            </div>
+            <span class="case-tag">B2B</span>
+          </div>
+          <h3>Producent rozwiązań przemysłowych</h3>
+          <p>Działania SEO, content marketing i kampanie lead generation w LinkedIn Ads.</p>
+
+          <div class="case-stats">
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+              <div class="v">+230%</div>
+              <div class="l">ruch organiczny</div>
+            </div>
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="4" height="12"/><rect x="10" y="3" width="4" height="18"/><rect x="17" y="13" width="4" height="8"/></svg></div>
+              <div class="v">3x</div>
+              <div class="l">więcej leadów z LinkedIn</div>
+            </div>
+            <div class="stat">
+              <div class="s-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><path d="M12 3 L14.5 9 21 10 16 14.5 17.5 21 12 17.5 6.5 21 8 14.5 3 10 9.5 9 Z"/></svg></div>
+              <div class="v green">+75%</div>
+              <div class="l">wzrost widoczności</div>
+            </div>
+          </div>
+
+          <div class="case-chart">
+            <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+              <polyline fill="none" stroke="#C6D3E4" stroke-width="2" points="0,70 30,68 60,64 90,60 120,58 150,55 180,52 210,50 240,48 270,44 300,42"/>
+              <polyline fill="none" stroke="#1E8BE8" stroke-width="3" points="0,74 30,68 60,58 90,52 120,48 150,40 180,34 210,30 240,24 270,18 300,14"/>
+              <g fill="#1E8BE8">
+                <circle cx="0" cy="74" r="3"/><circle cx="30" cy="68" r="3"/><circle cx="60" cy="58" r="3"/><circle cx="90" cy="52" r="3"/><circle cx="120" cy="48" r="3"/><circle cx="150" cy="40" r="3"/><circle cx="180" cy="34" r="3"/><circle cx="210" cy="30" r="3"/><circle cx="240" cy="24" r="3"/><circle cx="270" cy="18" r="3"/><circle cx="300" cy="14" r="3"/>
+              </g>
+            </svg>
+            <div class="chart-legend">
+              <div><span class="dot" style="background:#1E8BE8"></span>Ruch organiczny</div>
+              <div><span class="dot" style="background:#C6D3E4"></span>Przed współpracą</div>
+            </div>
+          </div>
+
+          <a href="case-study.html" class="view-more">Zobacz szczegóły →</a>
+        </article>
+      </div>
+
+      <div class="cta-banner" id="kontakt">
+        <div class="cta-logo">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 44 C20 36 22 28 30 28 C34 28 36 32 36 36 L36 44 M36 36 C36 32 40 28 44 28 C50 28 52 34 52 42 L52 44" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Chcesz podobne wyniki<br/>dla <span class="underline-green">swojego biznesu?</span></h3>
+        </div>
+        <p class="cta-sub">Porozmawiajmy o Twoich celach i sprawdźmy, jak możemy Ci pomóc.</p>
+        <div>
+          <a href="mailto:kontakt@marketingteraz.pl" class="btn btn-primary btn-arrow">Umów bezpłatną konsultację</a>
+          <div class="free-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+            Bezpłatnie i bez zobowiązań
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="blog">
+    <div class="container">
+      <div class="grid">
+        <div class="brand">
+          <img src="assets/images/logo.svg" alt="MarketingTeraz" style="height:56px; filter: brightness(0) invert(1);"/>
+          <p>Skuteczny marketing dla firm, które chcą rosnąć. Strategia, kampanie, analityka — wszystko w jednym miejscu.</p>
+        </div>
+        <div>
+          <h5>Usługi</h5>
+          <ul>
+            <li><a href="#uslugi">Strategia marketingowa</a></li>
+            <li><a href="#uslugi">SEO / Pozycjonowanie</a></li>
+            <li><a href="#uslugi">Social Media</a></li>
+            <li><a href="#uslugi">Kampanie reklamowe</a></li>
+            <li><a href="#uslugi">Analityka</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Firma</h5>
+          <ul>
+            <li><a href="#o-nas">O nas</a></li>
+            <li><a href="#case-studies">Case studies</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Kontakt</h5>
+          <ul>
+            <li>kontakt@marketingteraz.pl</li>
+            <li>+48 000 000 000</li>
+            <li>Warszawa, Polska</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">
+        <div>© <span id="year"></span> MarketingTeraz. Wszystkie prawa zastrzeżone.</div>
+        <div><a href="#">Polityka prywatności</a> &nbsp;·&nbsp; <a href="#">Regulamin</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
