@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Marketing Teraz icon">
+  <defs>
+    <linearGradient id="bubble2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2FA8FF"/>
+      <stop offset="100%" stop-color="#1E8BE8"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 12 h82 a18 18 0 0 1 18 18 v52 a18 18 0 0 1 -18 18 h-38 l-20 18 v-18 h-24 a18 18 0 0 1 -18 -18 v-52 a18 18 0 0 1 18 -18 z" fill="url(#bubble2)"/>
+  <path d="M32 78 C32 60 40 42 52 42 C58 42 60 48 60 56 L60 78 M60 56 C60 48 66 42 72 42 C82 42 86 52 86 64 L86 78 M86 64 C86 56 92 50 98 50" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
