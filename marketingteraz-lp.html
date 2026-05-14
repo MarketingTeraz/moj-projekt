@@ -1,0 +1,685 @@
+<!-- ============================================================
+     MarketingTeraz — Skup Aut & Auto Kasacja
+     Landing Page — wersja do osadzenia w WordPress
+     Wklej całą zawartość poniżej w blok "HTML niestandardowy"
+     (Custom HTML) na stronie/wpisie WordPress.
+     Formularz wysyła zgłoszenia na: kontakt@marketingteraz.pl
+============================================================ -->
+
+<style>
+  .mt-lp { --mt-green:#2BDE72; --mt-dark:#0a0a0e; --mt-light:#f5f5f8; --mt-text:#0e0e16; --mt-muted:#6b7280; --mt-border:#e5e7eb; --mt-font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; font-family:var(--mt-font); color:var(--mt-text); -webkit-font-smoothing:antialiased; line-height:1.5; }
+  .mt-lp *, .mt-lp *::before, .mt-lp *::after { box-sizing:border-box; }
+  .mt-lp a { text-decoration:none; color:inherit; }
+  .mt-lp button { font-family:var(--mt-font); }
+  .mt-lp p { text-wrap:pretty; margin:0; }
+  .mt-lp h1, .mt-lp h2, .mt-lp h3 { margin:0; }
+
+  .mt-container { max-width:1140px; margin:0 auto; padding:0 24px; }
+
+  /* Grids */
+  .mt-hero-grid { display:grid; grid-template-columns:1fr 460px; gap:60px; align-items:center; }
+  .mt-services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .mt-pain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .mt-process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; position:relative; }
+  .mt-process-line { position:absolute; top:27px; left:calc(12.5% + 8px); right:calc(12.5% + 8px); height:2px; background:linear-gradient(90deg,var(--mt-green) 0%,var(--mt-border) 100%); z-index:0; }
+  .mt-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+  .mt-testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .mt-faq-grid { display:grid; grid-template-columns:1fr 2fr; gap:80px; align-items:start; }
+  .mt-cta-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .mt-footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; }
+
+  @media (max-width:1024px) {
+    .mt-hero-grid { grid-template-columns:1fr; gap:40px; }
+    .mt-process-grid { grid-template-columns:repeat(2,1fr); }
+    .mt-process-line { display:none; }
+    .mt-faq-grid { grid-template-columns:1fr; gap:40px; }
+    .mt-cta-grid { grid-template-columns:1fr; gap:48px; }
+    .mt-stats-grid { grid-template-columns:repeat(2,1fr); gap:24px; }
+    .mt-footer-grid { grid-template-columns:1fr 1fr; gap:36px; }
+  }
+  @media (max-width:768px) {
+    .mt-services-grid, .mt-pain-grid, .mt-testimonials-grid { grid-template-columns:1fr; }
+    .mt-process-grid { grid-template-columns:repeat(2,1fr); }
+    .mt-footer-grid { grid-template-columns:1fr; gap:28px; }
+  }
+
+  /* Reusable */
+  .mt-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mt-green); margin-bottom:12px; }
+  .mt-btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--mt-green); color:#0a0a0e; padding:14px 28px; border-radius:8px; font-weight:800; font-size:16px; text-decoration:none; transition:all .2s; border:none; cursor:pointer; }
+  .mt-btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(43,222,114,.45); }
+  .mt-btn-secondary { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); color:#fff; padding:14px 24px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; transition:background .2s; }
+  .mt-btn-secondary:hover { background:rgba(255,255,255,.12); }
+  .mt-btn-dark { display:inline-flex; align-items:center; gap:8px; background:var(--mt-dark); color:#fff; padding:14px 28px; border-radius:8px; font-weight:700; font-size:15px; text-decoration:none; transition:all .2s; }
+  .mt-btn-dark:hover { transform:translateY(-2px); background:#18181e; }
+
+  /* Hero */
+  .mt-hero { background:var(--mt-dark); padding:80px 0; position:relative; overflow:hidden; }
+  .mt-hero-bg { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=70'); background-size:cover; background-position:center; opacity:.1; }
+  .mt-hero-glow { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 65% 50%, rgba(43,222,114,.05) 0%, transparent 70%); }
+  .mt-hero-fade { position:absolute; bottom:0; left:0; right:0; height:120px; background:linear-gradient(to bottom, transparent, rgba(10,10,14,.5)); }
+  .mt-hero-content { position:relative; z-index:1; padding:40px 0; }
+  .mt-hero-badge { display:inline-flex; align-items:center; gap:7px; background:rgba(43,222,114,.1); border:1px solid rgba(43,222,114,.25); color:var(--mt-green); padding:5px 13px; border-radius:100px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:24px; }
+  .mt-hero-badge-dot { width:6px; height:6px; background:var(--mt-green); border-radius:50%; }
+  .mt-hero h1 { color:#fff; font-size:clamp(34px,4.5vw,62px); font-weight:800; line-height:1.1; letter-spacing:-.03em; margin-bottom:20px; }
+  .mt-hero h1 .mt-accent { color:var(--mt-green); }
+  .mt-hero-lead { color:rgba(255,255,255,.58); font-size:18px; line-height:1.7; max-width:520px; margin-bottom:32px; }
+  .mt-hero-ctas { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:48px; }
+  .mt-stats { display:flex; gap:28px; flex-wrap:wrap; padding-top:28px; border-top:1px solid rgba(255,255,255,.08); }
+  .mt-stat-num { font-size:26px; font-weight:800; color:var(--mt-green); line-height:1; }
+  .mt-stat-label { font-size:11px; color:rgba(255,255,255,.4); margin-top:4px; line-height:1.4; }
+
+  /* Form card */
+  .mt-form-card { background:#fff; border-radius:20px; padding:36px; box-shadow:0 32px 80px rgba(0,0,0,.45); }
+  .mt-form-card h3 { font-size:22px; font-weight:800; margin-bottom:6px; }
+  .mt-form-card-lead { font-size:13px; color:var(--mt-muted); margin-bottom:22px; line-height:1.6; }
+  .mt-field { display:block; margin-bottom:12px; }
+  .mt-field label { display:block; font-size:12px; font-weight:600; margin-bottom:5px; color:#374151; }
+  .mt-field input, .mt-field textarea { width:100%; padding:11px 14px; border:2px solid var(--mt-border); border-radius:8px; font-size:14px; font-family:var(--mt-font); outline:none; transition:border-color .2s; background:#fff; color:var(--mt-text); }
+  .mt-field input:focus, .mt-field textarea:focus { border-color:var(--mt-green); }
+  .mt-field textarea { min-height:90px; resize:vertical; }
+  .mt-submit { width:100%; padding:14px; background:var(--mt-green); color:#0a0a0e; border:none; border-radius:8px; font-size:16px; font-weight:800; font-family:var(--mt-font); cursor:pointer; transition:all .2s; margin-top:8px; }
+  .mt-submit:hover { transform:translateY(-1px); box-shadow:0 10px 28px rgba(43,222,114,.45); }
+  .mt-form-note { font-size:11px; color:#9ca3af; text-align:center; margin-top:10px; }
+
+  /* Sections common */
+  .mt-section { padding:96px 0; }
+  .mt-section-light { background:var(--mt-light); }
+  .mt-section-white { background:#fff; }
+  .mt-section-dark { background:var(--mt-dark); }
+  .mt-section-head { text-align:center; margin-bottom:52px; }
+  .mt-section-head h2 { font-size:clamp(26px,3.5vw,44px); font-weight:700; letter-spacing:-.02em; margin-bottom:14px; }
+  .mt-section-head .mt-dark-h2 { color:#fff; }
+  .mt-section-head p { color:var(--mt-muted); font-size:17px; max-width:520px; margin:0 auto; line-height:1.7; }
+
+  /* Pain */
+  .mt-pain-card { background:#fff; border-radius:16px; padding:32px; border:1px solid var(--mt-border); transition:all .3s; }
+  .mt-pain-card:hover { transform:translateY(-4px); box-shadow:0 20px 56px rgba(0,0,0,.09); }
+  .mt-pain-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+  .mt-pain-card h3 { font-size:17px; font-weight:700; margin-bottom:10px; }
+  .mt-pain-card p { color:var(--mt-muted); font-size:14px; line-height:1.7; }
+
+  /* Services */
+  .mt-service-card { background:#fff; border-radius:18px; padding:32px; border:1px solid var(--mt-border); position:relative; overflow:hidden; transition:all .3s; }
+  .mt-service-card:hover { transform:translateY(-3px); box-shadow:0 16px 52px rgba(0,0,0,.08); }
+  .mt-service-bar { position:absolute; top:0; left:0; right:0; height:3px; border-radius:18px 18px 0 0; }
+  .mt-service-head { display:flex; gap:14px; align-items:flex-start; margin-bottom:16px; }
+  .mt-service-icon { border-radius:12px; padding:11px; flex-shrink:0; }
+  .mt-service-card h3 { font-size:19px; font-weight:700; margin-bottom:3px; }
+  .mt-service-tag { font-size:12px; font-weight:600; }
+  .mt-service-desc { color:var(--mt-muted); font-size:14px; line-height:1.75; margin-bottom:20px; }
+  .mt-features { display:flex; flex-direction:column; gap:9px; }
+  .mt-feature { display:flex; align-items:center; gap:8px; font-size:13px; color:#374151; }
+
+  /* Process */
+  .mt-process-step { position:relative; z-index:1; text-align:center; }
+  .mt-process-circle { width:56px; height:56px; background:#fff; border:2px solid var(--mt-border); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:var(--mt-muted); margin:0 auto 20px; }
+  .mt-process-circle.mt-active { background:var(--mt-green); border-color:var(--mt-green); color:#0a0a0e; }
+  .mt-process-step h3 { font-size:16px; font-weight:700; margin-bottom:10px; }
+  .mt-process-step p { color:var(--mt-muted); font-size:13px; line-height:1.65; }
+
+  /* Testimonials */
+  .mt-stats-block { margin-bottom:72px; padding-bottom:72px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .mt-stat-big { font-size:clamp(30px,3vw,46px); font-weight:800; color:var(--mt-green); letter-spacing:-.03em; margin-bottom:8px; text-align:center; }
+  .mt-stat-big-label { font-size:12px; color:rgba(255,255,255,.4); line-height:1.5; text-align:center; }
+  .mt-testimonial { background:rgba(255,255,255,.04); border-radius:16px; border:1px solid rgba(255,255,255,.08); padding:28px; transition:all .3s; }
+  .mt-testimonial:hover { background:rgba(255,255,255,.07); border-color:rgba(43,222,114,.2); }
+  .mt-quote { font-size:40px; color:var(--mt-green); line-height:1; margin-bottom:12px; font-family:Georgia,serif; opacity:.7; }
+  .mt-testimonial p { color:rgba(255,255,255,.72); font-size:14px; line-height:1.75; margin-bottom:20px; }
+  .mt-author { display:flex; align-items:center; gap:12px; }
+  .mt-avatar { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:#fff; flex-shrink:0; }
+  .mt-author-name { color:#fff; font-weight:700; font-size:13px; }
+  .mt-author-company { color:rgba(255,255,255,.35); font-size:11px; }
+  .mt-stars { display:flex; gap:2px; margin-left:auto; }
+
+  /* FAQ */
+  .mt-faq-side h2 { font-size:clamp(24px,2.5vw,36px); font-weight:700; letter-spacing:-.02em; margin-bottom:14px; }
+  .mt-faq-side p { color:var(--mt-muted); font-size:15px; line-height:1.7; margin-bottom:24px; }
+  .mt-faq-list { display:flex; flex-direction:column; gap:8px; }
+  .mt-faq-item { border-radius:12px; border:1px solid var(--mt-border); overflow:hidden; transition:border-color .2s; }
+  .mt-faq-item[open] { border-color:rgba(43,222,114,.3); }
+  .mt-faq-item summary { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; background:#fff; cursor:pointer; font-size:15px; font-weight:600; color:var(--mt-text); list-style:none; gap:12px; }
+  .mt-faq-item summary::-webkit-details-marker { display:none; }
+  .mt-faq-item[open] summary { background:rgba(43,222,114,.04); }
+  .mt-faq-toggle { flex-shrink:0; color:var(--mt-muted); transition:transform .2s; }
+  .mt-faq-item[open] .mt-faq-toggle { transform:rotate(45deg); color:var(--mt-green); }
+  .mt-faq-answer { padding:14px 22px 18px; color:var(--mt-muted); font-size:14px; line-height:1.75; border-top:1px solid var(--mt-border); }
+
+  /* CTA */
+  .mt-cta-list { display:flex; flex-direction:column; gap:12px; }
+  .mt-cta-item { display:flex; align-items:center; gap:10px; }
+  .mt-cta-bullet { width:22px; height:22px; background:rgba(43,222,114,.12); border:1px solid rgba(43,222,114,.3); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .mt-cta-item span { color:rgba(255,255,255,.72); font-size:14px; }
+  .mt-contact-block { margin-top:36px; display:flex; align-items:center; gap:14px; }
+  .mt-contact-icon { width:42px; height:42px; background:rgba(43,222,114,.15); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .mt-contact-phone { color:var(--mt-green); font-weight:700; font-size:15px; }
+  .mt-contact-hours { color:rgba(255,255,255,.35); font-size:12px; }
+  .mt-form-dark { background:rgba(255,255,255,.04); border-radius:20px; padding:40px; border:1px solid rgba(255,255,255,.08); }
+  .mt-form-dark h3 { color:#fff; font-size:21px; font-weight:800; margin-bottom:6px; }
+  .mt-form-dark-lead { color:rgba(255,255,255,.4); font-size:13px; margin-bottom:28px; }
+  .mt-form-dark .mt-field label { color:rgba(255,255,255,.55); }
+  .mt-form-dark .mt-field input, .mt-form-dark .mt-field textarea { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); color:#fff; }
+  .mt-form-dark .mt-field input::placeholder, .mt-form-dark .mt-field textarea::placeholder { color:rgba(255,255,255,.3); }
+  .mt-form-dark .mt-form-note { color:rgba(255,255,255,.3); }
+
+  /* Footer */
+  .mt-footer { background:#07070a; padding:56px 0 32px; border-top:1px solid rgba(255,255,255,.05); }
+  .mt-footer-brand { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .mt-footer-brand-dot { width:8px; height:8px; background:var(--mt-green); border-radius:50%; }
+  .mt-footer-brand-name { color:#fff; font-weight:800; font-size:17px; }
+  .mt-footer-brand-name span { color:var(--mt-green); }
+  .mt-footer p { color:rgba(255,255,255,.35); font-size:13px; line-height:1.7; max-width:260px; }
+  .mt-footer-col-title { color:rgba(255,255,255,.5); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+  .mt-footer-links { display:flex; flex-direction:column; gap:10px; }
+  .mt-footer-links a, .mt-footer-links span { color:rgba(255,255,255,.35); font-size:13px; transition:color .2s; }
+  .mt-footer-links a:hover { color:rgba(255,255,255,.75); }
+  .mt-footer-bottom { border-top:1px solid rgba(255,255,255,.05); padding-top:24px; margin-top:48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .mt-footer-copy { color:rgba(255,255,255,.2); font-size:12px; }
+  .mt-footer-legal { display:flex; gap:20px; }
+  .mt-footer-legal span { color:rgba(255,255,255,.2); font-size:12px; }
+
+  /* Success message */
+  .mt-success { display:none; text-align:center; padding:32px 0; }
+  .mt-success-icon { width:52px; height:52px; background:var(--mt-green); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .mt-success-title { font-size:18px; font-weight:700; margin-bottom:6px; }
+  .mt-success-lead { font-size:13px; color:var(--mt-muted); }
+  .mt-form-dark .mt-success-title { color:#fff; }
+  .mt-form-dark .mt-success-lead { color:rgba(255,255,255,.5); }
+  .mt-error { color:#ef4444; font-size:12px; margin-top:4px; display:none; }
+
+  /* Floating phone */
+  .mt-float-phone { position:fixed; bottom:28px; right:28px; z-index:999; width:54px; height:54px; background:var(--mt-green); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(43,222,114,.5); text-decoration:none; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="mt-lp">
+
+  <!-- ─── HERO ─── -->
+  <section class="mt-hero">
+    <div class="mt-hero-bg"></div>
+    <div class="mt-hero-glow"></div>
+    <div class="mt-hero-fade"></div>
+    <div class="mt-container mt-hero-content">
+      <div class="mt-hero-grid">
+        <div>
+          <div class="mt-hero-badge">
+            <span class="mt-hero-badge-dot"></span>
+            Specjalizacja: Skup Aut &amp; Auto Kasacja
+          </div>
+          <h1>Twoi klienci szukają skupu aut<br>w Google.<br><span class="mt-accent">Czy Cię&nbsp;znajdują?</span></h1>
+          <p class="mt-hero-lead">Google Ads, Meta Ads, SEO i Google Moja Firma — strategie reklamowe stworzone specjalnie dla firm skupujących auta i prowadzących auto kasację.</p>
+          <div class="mt-hero-ctas">
+            <a href="#mt-kontakt" class="mt-btn-primary">
+              Bezpłatna konsultacja
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="tel:+48698786301" class="mt-btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.5 1.5C3.5 1.5 2.5 3 2.5 5c0 4.4 4.1 8 8 8 1-.2 3-.8 3-.8l-1.8-2.6s-1 .4-1.8.4C7.5 10 5.5 8.3 5 6c0-.9.4-1.8.4-1.8L3.5 1.5z" stroke="currentColor" stroke-width="1.5"/></svg>
+              +48 698 786 301
+            </a>
+          </div>
+          <div class="mt-stats">
+            <div><div class="mt-stat-num">120+</div><div class="mt-stat-label">zadowolonych klientów</div></div>
+            <div><div class="mt-stat-num">14,2M zł</div><div class="mt-stat-label">w zarządzanych budżetach</div></div>
+            <div><div class="mt-stat-num">4,8x</div><div class="mt-stat-label">średni ROAS kampanii</div></div>
+            <div><div class="mt-stat-num">92%</div><div class="mt-stat-label">wskaźnik retencji</div></div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="mt-form-card">
+          <div class="mt-label">Bezpłatny audyt</div>
+          <h3>Sprawdź swoją widoczność w Google</h3>
+          <p class="mt-form-card-lead">Powiemy Ci ile klientów tracisz na rzecz konkurencji — i jak to naprawić.</p>
+
+          <form class="mt-form" action="https://formsubmit.co/kontakt@marketingteraz.pl" method="POST">
+            <input type="hidden" name="_subject" value="Nowe zgłoszenie z LP Skup Aut">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="#mt-kontakt">
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="mt-field">
+              <label>Imię i nazwisko</label>
+              <input type="text" name="Imię i nazwisko" placeholder="np. Jan Kowalski" required>
+            </div>
+            <div class="mt-field">
+              <label>Numer telefonu</label>
+              <input type="tel" name="Telefon" placeholder="np. 600 123 456" required pattern="[0-9 +]{9,}">
+            </div>
+            <div class="mt-field">
+              <label>Miasto / region</label>
+              <input type="text" name="Miasto" placeholder="np. Warszawa, Śląsk" required>
+            </div>
+            <button type="submit" class="mt-submit">Odbierz bezpłatny audyt →</button>
+            <div class="mt-form-note">Twoje dane są bezpieczne. Bez spamu, bez zobowiązań.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PAIN ─── -->
+  <section class="mt-section mt-section-light">
+    <div class="mt-container">
+      <div class="mt-section-head">
+        <div class="mt-label">Problem</div>
+        <h2>Czy Twoja firma traci klientów<br>na rzecz konkurencji?</h2>
+        <p>Większość firm skupu aut w Polsce jest niewidoczna online. To ogromna szansa dla tych, którzy działają szybko.</p>
+      </div>
+      <div class="mt-pain-grid">
+        <div class="mt-pain-card">
+          <div class="mt-pain-icon" style="background:#ef444418;">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#ef4444" stroke-width="2"/><path d="M11 7v4M11 14.5v.5" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Klienci trafiają do konkurencji</h3>
+          <p>Właściciele aut wpisują "skup aut [Twoje miasto]" i wybierają firmę, która lepiej inwestuje w widoczność online. Ty tracisz realne zlecenia każdego dnia.</p>
+        </div>
+        <div class="mt-pain-card">
+          <div class="mt-pain-icon" style="background:#f9731618;">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#f97316" stroke-width="2"/><path d="M11 7v4M11 14.5v.5" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Portale ogłoszeniowe nie wystarczają</h3>
+          <p>OLX i inne platformy to przepalony budżet — klienci przebijają się przez dziesiątki ofert. Reklamy Google i Social Media docierają do nich precyzyjnie.</p>
+        </div>
+        <div class="mt-pain-card">
+          <div class="mt-pain-icon" style="background:#a855f718;">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#a855f7" stroke-width="2"/><path d="M11 7v4M11 14.5v.5" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Nie masz czasu na marketing</h3>
+          <p>Skupiasz się na tym, co robisz najlepiej — skupie i kasacji aut. Kampanie, stawki CPC, analityka — to nasza robota, nie Twoja.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="mt-uslugi" class="mt-section mt-section-white">
+    <div class="mt-container">
+      <div class="mt-section-head">
+        <div class="mt-label">Usługi</div>
+        <h2>Jedna agencja. Cztery kanały.<br>Jeden opiekun.</h2>
+        <p>Kompleksowa obsługa marketingowa dedykowana branży skupu aut i auto kasacji.</p>
+      </div>
+
+      <div class="mt-services-grid">
+        <!-- Google Ads -->
+        <div class="mt-service-card">
+          <div class="mt-service-bar" style="background:#4285F4;"></div>
+          <div class="mt-service-head">
+            <div class="mt-service-icon" style="background:#4285F414;">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="10" stroke="#4285F4" stroke-width="2.2"/>
+                <path d="M14 8v6l4 3" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M22 6l2-2M22 6h-3M22 6v-3" stroke="#34A853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Google Ads</h3>
+              <div class="mt-service-tag" style="color:#4285F4;">Bądź pierwszy, gdy klient szuka</div>
+            </div>
+          </div>
+          <p class="mt-service-desc">Gdy właściciel auta wpisuje "skup aut Warszawa" lub "auto kasacja [Twoje miasto]" — Twoja reklama pojawia się jako pierwsza. Płacisz tylko za realne kliknięcia od zainteresowanych klientów.</p>
+          <div class="mt-features">
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kampanie w sieci wyszukiwania</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Remarketing</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kampanie lokalne</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Optymalizacja kosztu leada</div>
+          </div>
+        </div>
+
+        <!-- Meta Ads -->
+        <div class="mt-service-card">
+          <div class="mt-service-bar" style="background:#1877F2;"></div>
+          <div class="mt-service-head">
+            <div class="mt-service-icon" style="background:#1877F214;">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="4" y="4" width="20" height="20" rx="5" stroke="#1877F2" stroke-width="2.2"/>
+                <path d="M15 20v-7M15 13h2.5a2.5 2.5 0 000-5H13a2 2 0 00-2 2v3" stroke="#1877F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Meta Ads</h3>
+              <div class="mt-service-tag" style="color:#1877F2;">Docieraj zanim zaczną szukać</div>
+            </div>
+          </div>
+          <p class="mt-service-desc">Reklamy na Facebooku i Instagramie trafiają do właścicieli starych lub uszkodzonych aut — jeszcze zanim pomyślą o wpisaniu skupu w wyszukiwarkę. Wyprzedź konkurencję.</p>
+          <div class="mt-features">
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#1877F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Facebook i Instagram Ads</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#1877F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Targeting wg zainteresowań</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#1877F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lead Ads bez opuszczania FB</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#1877F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lookalike audiences</div>
+          </div>
+        </div>
+
+        <!-- SEO -->
+        <div class="mt-service-card">
+          <div class="mt-service-bar" style="background:#34A853;"></div>
+          <div class="mt-service-head">
+            <div class="mt-service-icon" style="background:#34A85314;">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="13" cy="13" r="8" stroke="#34A853" stroke-width="2.2"/>
+                <path d="M19 19l4 4" stroke="#34A853" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M10 13h6M13 10v6" stroke="#34A853" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>SEO / Pozycjonowanie</h3>
+              <div class="mt-service-tag" style="color:#34A853;">Organiczne leady przez całą dobę</div>
+            </div>
+          </div>
+          <p class="mt-service-desc">Pozycjonowanie na frazy "auto kasacja [miasto]", "skup aut [region]", "złomowanie aut" — efekty organiczne, które działają 24/7 bez dodatkowych kosztów za każde kliknięcie.</p>
+          <div class="mt-features">
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#34A853" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Optymalizacja techniczna strony</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#34A853" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Treści pod frazy skupu aut</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#34A853" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Budowanie linków</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#34A853" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lokalne SEO</div>
+          </div>
+        </div>
+
+        <!-- GMB -->
+        <div class="mt-service-card">
+          <div class="mt-service-bar" style="background:#FBBC04;"></div>
+          <div class="mt-service-head">
+            <div class="mt-service-icon" style="background:#FBBC0414;">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M14 4C9.582 4 6 7.582 6 12c0 6.627 8 16 8 16s8-9.373 8-16c0-4.418-3.582-8-8-8z" stroke="#FBBC04" stroke-width="2.2"/>
+                <circle cx="14" cy="12" r="3" stroke="#FBBC04" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Google Moja Firma</h3>
+              <div class="mt-service-tag" style="color:#FBBC04;">Numer 1 na mapie w Twoim regionie</div>
+            </div>
+          </div>
+          <p class="mt-service-desc">Wizytówka Google to pierwsze co widzi klient szukający skupu w swoim mieście. Optymalizujemy ją tak, żebyś dominował w lokalnym mappacku i zdobywał opinie.</p>
+          <div class="mt-features">
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#FBBC04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Optymalizacja wizytówki GMB</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#FBBC04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zarządzanie opiniami klientów</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#FBBC04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Posty i aktualizacje GMB</div>
+            <div class="mt-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#FBBC04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pozycja Mappack TOP 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:44px;">
+        <a href="#mt-kontakt" class="mt-btn-dark">
+          Porozmawiajmy o Twoim marketingu
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ─── -->
+  <section id="mt-jak-dzialamy" class="mt-section mt-section-light">
+    <div class="mt-container">
+      <div class="mt-section-head" style="margin-bottom:64px;">
+        <div class="mt-label">Jak działamy</div>
+        <h2>Cztery kroki,<br>bez niespodzianek.</h2>
+        <p>Wiemy, że nie masz czasu na marketing. Dlatego działamy sprawnie i transparentnie od pierwszego dnia.</p>
+      </div>
+      <div class="mt-process-grid">
+        <div class="mt-process-line"></div>
+        <div class="mt-process-step">
+          <div class="mt-process-circle mt-active">01</div>
+          <h3>Bezpłatny audyt</h3>
+          <p>Analizujemy Twoją widoczność online, aktualną konkurencję i potencjał Twojego regionu. Bez zobowiązań.</p>
+        </div>
+        <div class="mt-process-step">
+          <div class="mt-process-circle">02</div>
+          <h3>Strategia</h3>
+          <p>Tworzymy plan dopasowany do branży skupu aut, Twojego zasięgu geograficznego i budżetu.</p>
+        </div>
+        <div class="mt-process-step">
+          <div class="mt-process-circle">03</div>
+          <h3>Wdrożenie</h3>
+          <p>Uruchamiamy kampanie, konfigurujemy wizytówkę GMB i wdrażamy śledzenie każdej konwersji.</p>
+        </div>
+        <div class="mt-process-step">
+          <div class="mt-process-circle">04</div>
+          <h3>Optymalizacja</h3>
+          <p>Monitorujemy, obniżamy koszt leada i skalujemy kanały, które przynoszą najlepsze zapytania.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:52px;">
+        <a href="#mt-kontakt" class="mt-btn-primary">Zacznij od bezpłatnego audytu →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section id="mt-opinie" class="mt-section mt-section-dark">
+    <div class="mt-container">
+      <div class="mt-stats-grid mt-stats-block">
+        <div><div class="mt-stat-big">120+</div><div class="mt-stat-big-label">zadowolonych klientów agencji</div></div>
+        <div><div class="mt-stat-big">14,2M zł</div><div class="mt-stat-big-label">budżetów reklamowych pod opieką</div></div>
+        <div><div class="mt-stat-big">4,8x</div><div class="mt-stat-big-label">średni ROAS kampanii</div></div>
+        <div><div class="mt-stat-big">92%</div><div class="mt-stat-big-label">klientów zostaje po roku</div></div>
+      </div>
+
+      <div class="mt-section-head" style="margin-bottom:48px;">
+        <div class="mt-label">Opinie klientów</div>
+        <h2 class="mt-dark-h2">Nie na papierze.<br>Z imieniem i nazwiskiem.</h2>
+      </div>
+
+      <div class="mt-testimonials-grid">
+        <div class="mt-testimonial">
+          <div class="mt-quote">"</div>
+          <p>Po 2 miesiącach współpracy liczba zapytań telefonicznych wzrosła o 340%. Kampanie Google Ads są świetnie zoptymalizowane — płacimy za realne leady, nie za przypadkowe kliknięcia.</p>
+          <div class="mt-author">
+            <div class="mt-avatar" style="background:#4285F4;">T</div>
+            <div style="flex:1;">
+              <div class="mt-author-name">Tomasz K.</div>
+              <div class="mt-author-company">Auto Kasacja Kraków</div>
+            </div>
+            <div class="mt-stars">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-testimonial">
+          <div class="mt-quote">"</div>
+          <p>Wcześniej płaciłem za portale ogłoszeniowe z mizernym skutkiem. Po wdrożeniu Google Ads i Meta przez MarketingTeraz mam 15–25 nowych zapytań tygodniowo.</p>
+          <div class="mt-author">
+            <div class="mt-avatar" style="background:#34A853;">M</div>
+            <div style="flex:1;">
+              <div class="mt-author-name">Marek W.</div>
+              <div class="mt-author-company">Skup Aut Śląsk</div>
+            </div>
+            <div class="mt-stars">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-testimonial">
+          <div class="mt-quote">"</div>
+          <p>Transparentne raportowanie — wiem dokładnie ile kosztuje mnie jeden kontakt z klientem. Widoczność w Google Maps podwoiła się w ciągu 6 tygodni.</p>
+          <div class="mt-author">
+            <div class="mt-avatar" style="background:#FBBC04;">A</div>
+            <div style="flex:1;">
+              <div class="mt-author-name">Anna Z.</div>
+              <div class="mt-author-company">Auto Złomowanie Poznań</div>
+            </div>
+            <div class="mt-stars">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="#FBBC04"><path d="M6.5 1l1.4 2.9L11 4.4l-2.25 2.2.53 3.1L6.5 8.2 4.22 9.7l.53-3.1L2.5 4.4l3.1-.5L6.5 1z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section id="mt-faq" class="mt-section mt-section-white">
+    <div class="mt-container">
+      <div class="mt-faq-grid">
+        <div class="mt-faq-side">
+          <div class="mt-label">FAQ</div>
+          <h2>Pytania, które<br>zadają wszyscy.</h2>
+          <p>Nie możesz znaleźć odpowiedzi? Napisz do nas — odpiszemy szybko.</p>
+          <a href="#mt-kontakt" class="mt-btn-dark" style="padding:11px 22px; font-size:14px;">Zadaj pytanie →</a>
+        </div>
+        <div class="mt-faq-list">
+          <details class="mt-faq-item">
+            <summary>Czy specjalizujecie się w branży skupu aut i auto kasacji?<span class="mt-faq-toggle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 9h9M9 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="mt-faq-answer">Tak — mamy doświadczenie w pracy z firmami skupującymi auta i prowadzącymi auto kasację. Znamy specyfikę rynku, sezonowość popytu, skuteczne frazy kluczowe i strategie, które faktycznie konwertują w tej niszy.</div>
+          </details>
+          <details class="mt-faq-item">
+            <summary>Jak szybko zobaczę pierwsze efekty kampanii?<span class="mt-faq-toggle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 9h9M9 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="mt-faq-answer">Google Ads i Meta Ads — pierwsze wyniki pojawiają się już po kilku dniach od uruchomienia. SEO to inwestycja długoterminowa — pierwsze efekty organiczne po 2–4 miesiącach, ale przynoszą stabilny ruch bez kosztów za kliknięcie.</div>
+          </details>
+          <details class="mt-faq-item">
+            <summary>Jakie są minimalne budżety reklamowe?<span class="mt-faq-toggle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 9h9M9 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="mt-faq-answer">Dla Google Ads rekomendujemy minimum 1500–3000 zł/mies. budżetu reklamowego (poza honorarium agencji). Meta Ads — od 800 zł/mies. SEO wyceniamy indywidualnie w zależności od konkurencji w regionie.</div>
+          </details>
+          <details class="mt-faq-item">
+            <summary>Czy muszę mieć stronę internetową, żeby zacząć?<span class="mt-faq-toggle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 9h9M9 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="mt-faq-answer">Strona znacząco podnosi skuteczność kampanii. Jeśli jej nie masz lub jest przestarzała — możemy pomóc w przygotowaniu skutecznego landing page lub doradzimy najlepsze alternatywy.</div>
+          </details>
+          <details class="mt-faq-item">
+            <summary>Jak wygląda umowa i rozliczenie?<span class="mt-faq-toggle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 9h9M9 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="mt-faq-answer">Pracujemy w modelu miesięcznego abonamentu. Minimalny czas współpracy to 3 miesiące — tyle potrzeba na pełną optymalizację kampanii i powtarzalne wyniki. Bez ukrytych opłat.</div>
+          </details>
+          <details class="mt-faq-item">
+            <summary>Co wyróżnia was na tle innych agencji?<span class="mt-faq-toggle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 9h9M9 4.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+            <div class="mt-faq-answer">Specjalizacja i transparentność. Każdy klient ma jednego dedykowanego opiekuna — nie stażystę. Co miesiąc dostajesz pełny raport: co zrobiliśmy, ile kosztował lead i jak wypadamy na tle konkurencji.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section id="mt-kontakt" class="mt-section mt-section-dark">
+    <div class="mt-container">
+      <div class="mt-cta-grid">
+        <div>
+          <div class="mt-label">Działaj teraz</div>
+          <h2 class="mt-dark-h2" style="font-size:clamp(26px,3.5vw,44px); font-weight:700; letter-spacing:-.02em; margin-bottom:18px;">Sprawdź, gdzie tracisz klientów — zanim zrobi to konkurencja.</h2>
+          <p style="color:rgba(255,255,255,.5); font-size:16px; line-height:1.75; margin-bottom:32px;">Bezpłatny audyt obejmuje analizę widoczności w Google, ocenę kampanii i listę konkretnych działań zwiększających liczbę zapytań od klientów skupu aut.</p>
+          <div class="mt-cta-list">
+            <div class="mt-cta-item">
+              <div class="mt-cta-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#2BDE72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span>Bezpłatna analiza widoczności i konkurencji</span>
+            </div>
+            <div class="mt-cta-item">
+              <div class="mt-cta-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#2BDE72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span>Plan działania dopasowany do branży skupu aut</span>
+            </div>
+            <div class="mt-cta-item">
+              <div class="mt-cta-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#2BDE72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span>Bez zobowiązań i długoterminowych umów</span>
+            </div>
+            <div class="mt-cta-item">
+              <div class="mt-cta-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="#2BDE72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span>Odpowiedź w ciągu 2 godzin roboczych</span>
+            </div>
+          </div>
+          <div class="mt-contact-block">
+            <div class="mt-contact-icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.5 1.5C3.5 1.5 2.5 3 2.5 5c0 4.4 4.1 8 8 8 1-.2 3-.8 3-.8l-1.8-2.6s-1 .4-1.8.4C7.5 10 5.5 8.3 5 6c0-.9.4-1.8.4-1.8L3.5 1.5z" stroke="#2BDE72" stroke-width="1.5"/></svg>
+            </div>
+            <div>
+              <div class="mt-contact-phone">+48 698 786 301</div>
+              <div class="mt-contact-hours">Pon–Pt 8:00–16:00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-form-dark">
+          <h3>Odbierz bezpłatny audyt</h3>
+          <p class="mt-form-dark-lead">Uzupełnij formularz — oddzwonimy do 2 godzin roboczych.</p>
+
+          <form class="mt-form" action="https://formsubmit.co/kontakt@marketingteraz.pl" method="POST">
+            <input type="hidden" name="_subject" value="Nowe zgłoszenie z LP Skup Aut (sekcja kontakt)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="#mt-kontakt">
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="mt-field">
+              <label>Imię i nazwisko</label>
+              <input type="text" name="Imię i nazwisko" placeholder="np. Jan Kowalski" required>
+            </div>
+            <div class="mt-field">
+              <label>Numer telefonu</label>
+              <input type="tel" name="Telefon" placeholder="np. 600 123 456" required pattern="[0-9 +]{9,}">
+            </div>
+            <div class="mt-field">
+              <label>Miasto / region działania</label>
+              <input type="text" name="Miasto" placeholder="np. Kraków, Śląsk" required>
+            </div>
+            <div class="mt-field">
+              <label>Wiadomość (opcjonalnie)</label>
+              <textarea name="Wiadomość" placeholder="Powiedz coś o swojej firmie i celach..."></textarea>
+            </div>
+            <button type="submit" class="mt-submit">Odbierz bezpłatny audyt →</button>
+            <div class="mt-form-note">Dane bezpieczne. Bez spamu i zobowiązań.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="mt-footer">
+    <div class="mt-container">
+      <div class="mt-footer-grid" style="margin-bottom:48px;">
+        <div>
+          <div class="mt-footer-brand">
+            <span class="mt-footer-brand-dot"></span>
+            <span class="mt-footer-brand-name">marketing<span>teraz</span></span>
+          </div>
+          <p>Agencja marketingowa specjalizująca się w pozyskiwaniu klientów dla firm skupu aut i auto kasacji.</p>
+        </div>
+        <div>
+          <div class="mt-footer-col-title">Usługi</div>
+          <div class="mt-footer-links">
+            <span>Google Ads</span>
+            <span>Meta Ads</span>
+            <span>SEO / Pozycjonowanie</span>
+            <span>Google Moja Firma</span>
+          </div>
+        </div>
+        <div>
+          <div class="mt-footer-col-title">Kontakt</div>
+          <div class="mt-footer-links">
+            <a href="https://marketingteraz.pl">marketingteraz.pl</a>
+            <a href="mailto:kontakt@marketingteraz.pl">kontakt@marketingteraz.pl</a>
+            <a href="tel:+48698786301">+48 698 786 301</a>
+            <span>Rawicz, ul. Kmicica 13</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-footer-bottom">
+        <div class="mt-footer-copy">© 2026 MarketingTeraz. Wszelkie prawa zastrzeżone.</div>
+        <div class="mt-footer-legal">
+          <span>Polityka prywatności</span>
+          <span>Regulamin</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating phone button -->
+  <a href="tel:+48698786301" class="mt-float-phone" title="Zadzwoń teraz">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4.5 2C4.5 2 3 4 3 6c0 5.5 5.5 11 11 11 1.2-.3 4-1.2 4-1.2l-2.4-3.6S14.2 13 13 13C9.5 13 7 10.5 7 7c0-1.2.8-2.6.8-2.6L4.5 2z" stroke="#0a0a0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
